@@ -20,20 +20,30 @@ public class MiServlet extends HttpServlet {
 	     throws ServletException,IOException{
 		
 		
-		String nombre =req.getParameter("nombre");
-		String apellido =req.getParameter("apellido");
-		String fecha =req.getParameter("fecha");
-		
-		
-		String nomb = nombre.substring(0,2);
-		String apell = apellido.substring(apellido.length()-2);
-		String fech1 = fecha.substring(2,4);
-		String fech2 = fecha.substring(5,7);
-		String fech3 = fecha.substring(8,10);
-		resp.setContentType("text/html;charset=UTF-8");
-		PrintWriter writer= resp.getWriter();
-		writer.print("<h1> Clave: " + nomb + apell + fech1 + fech2 + fech3 );
-		
+		int[] numeros = new int[5];
+        for (int i = 0; i < 5; i++) {
+            String param = req.getParameter("num" + (i + 1));
+            numeros[i] = Integer.parseInt(param);
+        }
+
+        
+        Numeros ordenador = new Numeros();
+        int[] ordenados = ordenador.ordenar(numeros);
+
+       
+        resp.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = resp.getWriter();
+
+        out.println("<html><body>");
+        out.println("<h2>Números ordenados:</h2>");
+        out.println("<p>");
+        for (int n : ordenados) {
+            out.print(n + " ");
+        }
+        out.println("</p>");
+        out.println("</body></html>");
+    }
+}
 		
 	}
 	
